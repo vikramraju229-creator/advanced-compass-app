@@ -1,13 +1,18 @@
 package com.advancedcompass.ui.viewmodels
 
 import android.content.Context
+import android.hardware.SensorManager
 import android.location.LocationManager
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import com.advancedcompass.sensors.CompassSensorManager
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
@@ -17,31 +22,30 @@ import javax.inject.Inject
 @HiltViewModel
 class CompassViewModel @Inject constructor(
     context: Context,
-    private val sensorManager: android.hardware.SensorManager
+    private val sensorManager: SensorManager
 ) : ViewModel() {
 
     private val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
     private val compassSensorManager = CompassSensorManager(sensorManager, locationManager)
 
-    val compassAngle: Flow<Float> = flow {
-        compassSensorManager.startListening()
-        while (isInactive()) {
-            delay(50) // Poll every 50ms for smooth UI
+    // Internal mutable state flow for angle updates
+    private val _compassAngle = MutableStateFlow(0f)
+    // Public read‑only StateFlow for UI consumption
+    val compassAngle: StateFlow<Float> = _compassAngle.asStateFlow()
+
+    init {
+        // Start listening to sensor updates
+        viewModelScope.launch {
+            compassSensorManager.startListening()
+            // Observe LiveData from the sensor manager and emit into the flow
+            compassSensorManager.compassAngle.observeForever { angle ->
+                _compassAngle.value = angle
+            }
         }
-        compassSensorManager.cleanup()
-    }.map {
-        it // Pass through angle
     }
-
-    private fun isInactive(): Boolean {
-        return !isCleared
-    }
-
-    private var isCleared = false
 
     override fun onCleared() {
         super.onCleared()
-        isCleared = true
         compassSensorManager.cleanup()
     }
 }

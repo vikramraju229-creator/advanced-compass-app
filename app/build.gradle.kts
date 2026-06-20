@@ -1,8 +1,8 @@
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-    id("com.google.dagger.hilt.android")
-    id("kotlin-kapt")
+    id("com.android.application") version "8.2.2"
+    id("org.jetbrains.kotlin.android") version "1.9.22"
+    id("com.google.dagger.hilt.android") version "2.49"
+    id("org.jetbrains.kotlin.kapt") version "1.9.22"
 }
 
 android {
@@ -48,7 +48,7 @@ android {
     }
     packaging {
         resources {
-            excludes +=="/META-INF/{AL2.0,LGPL2.1}"
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
 }

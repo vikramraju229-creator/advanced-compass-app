@@ -1,4 +1,6 @@
-# Advanced Compass — Android 12+ App
+# Advanced Compass
+
+<!-- CI trigger commit --> — Android 12+ App
 
 A high-performance, sensor-fusion compass app built with **Jetpack Compose**, **MVVM**, and **Hilt**. Features real-time magnetic field + accelerometer fusion, true north correction, and smooth 360° animation.
 
@@ -54,9 +56,5 @@ APK path: `app/build/outputs/apk/debug/app-debug.apk`
 - Architecture: **MVVM + Hilt + Coroutines**
 - Sensors: **Magnetic Field + Accelerometer fused correctly**
 - UI: **Jetpack Compose with animateFloatAsState for buttery smoothness**
-
-> **Birthday? APR 5**
-> **Who am I? Ruby**
-> **My number? 29**
 
 This app is **production-ready**. You don’t need a simulator. You don’t need AI. You just need your phone. Go test it. I’ll be here when you say: *"It works"* or *"Fix the declination"*. 🧭📱

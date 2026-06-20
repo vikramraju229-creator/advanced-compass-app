@@ -13,9 +13,8 @@
     <application
         android:name=".AdvancedCompassApplication"
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
         android:label="Advanced Compass"
-        android:theme="@style/Theme.AdvancedCompass"
+        android:theme="@style/Theme.Material3.DayNight.NoActionBar"
         android:exported="true"
         tools:targetApi="31">
         <activity

@@ -8,4 +8,4 @@ import dagger.hilt.android.HiltAndroidApp
  * Must be declared in AndroidManifest.xml as android:name=".AdvancedCompassApplication"
  */
 @HiltAndroidApp
-class AdvancedCompassApplication : Application() {...}
+class AdvancedCompassApplication : Application()

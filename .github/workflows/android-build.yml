@@ -8,6 +8,15 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    # Install Android SDK platform tools and required build components
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v2
+      with:
+        api-level: 34
+        target: "android-34"
+        ndk: "23.2.8568313"
+        accept-licenses: true
+
     - name: Set up JDK 17
       uses: actions/setup-java@v3
       with:

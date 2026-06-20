@@ -9,19 +9,23 @@ jobs:
     - uses: actions/checkout@v4
 
     # Install Android SDK platform tools and required build components
-    - name: Setup Android SDK
-      uses: android-actions/setup-android@v2
-      with:
-        api-level: 34
-        target: "android-34"
-        ndk: "23.2.8568313"
-        accept-licenses: true
+    - name: Install Android SDK command line tools
+      run: |
+        sudo apt-get update -y
+        sudo apt-get install -y wget unzip openjdk-17-jdk
+        mkdir -p $HOME/android-sdk/cmdline-tools
+        wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdline-tools.zip
+        unzip -q cmdline-tools.zip -d $HOME/android-sdk/cmdline-tools
+        mv $HOME/android-sdk/cmdline-tools/cmdline-tools $HOME/android-sdk/cmdline-tools/latest
+        export ANDROID_SDK_ROOT=$HOME/android-sdk
+        yes | $HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT "platforms;android-34" "build-tools;34.0.0" "platform-tools" "ndk;23.2.8568313"
+        yes | $HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager --licenses
+        echo "ANDROID_SDK_ROOT=$HOME/android-sdk" >> $GITHUB_ENV
 
     - name: Set up JDK 17
       uses: actions/setup-java@v3
       with:
         java-version: '17'
-        distribution: 'temurin'
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
